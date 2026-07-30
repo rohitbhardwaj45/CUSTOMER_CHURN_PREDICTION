@@ -2,23 +2,30 @@ import streamlit as st
 
 def sidebar():
 
-    st.sidebar.image("assets/logo.png", width=120)
+    with st.sidebar:
 
-    st.sidebar.markdown(
-        "<h2 style='text-align:center;'>Customer Churn</h2>",
-        unsafe_allow_html=True
-    )
+        # Center Logo
+        col1, col2, col3 = st.columns([1, 2, 1])
 
-    st.sidebar.markdown("---")
+        with col2:
+            st.image("assets/logo.png", width=120)
 
-    st.sidebar.success("👨‍💻 Developed by Rohit")
+        # Center Title
+        st.markdown(
+            "<h3 style='text-align:center;'>Customer Churn</h3>",
+            unsafe_allow_html=True
+        )
 
-    st.sidebar.caption("B.Tech CSE")
+        st.markdown("---")
 
-    st.sidebar.markdown("---")
+        st.success("👨‍💻 Developed by Rohit Bhardwaj")
 
-    st.sidebar.info("🤖 Random Forest")
+        st.caption("B.Tech CSE")
 
-    st.sidebar.info("📊 IBM Telco Dataset")
+        st.markdown("---")
 
-    st.sidebar.info("🎯 Accuracy : 82%")
+        st.info("🤖 Random Forest")
+
+        st.info("📊 IBM Telco Dataset")
+
+        st.info("🎯 Accuracy : 82%")

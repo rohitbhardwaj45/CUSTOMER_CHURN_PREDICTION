@@ -218,72 +218,69 @@ if st.button("Predict Churn"):
     st.progress(int(churn_probability))
 
     fig = go.Figure(
-    go.Indicator(
-        mode="gauge+number",
-        value=churn_probability,
-        title={"text": "Churn Risk (%)"},
-        gauge={
-            "axis": {"range": [0, 100]},
-            "bar": {"color": "red"},
-            "steps": [
-                {"range": [0, 40], "color": "lightgreen"},
-                {"range": [40, 70], "color": "yellow"},
-                {"range": [70, 100], "color": "salmon"}
-            ]
-        }
+        go.Indicator(
+            mode="gauge+number",
+            value=churn_probability,
+            title={"text": "Churn Risk (%)"},
+            gauge={
+                "axis": {"range": [0, 100]},
+                "bar": {"color": "red"},
+                "steps": [
+                    {"range": [0, 40], "color": "lightgreen"},
+                    {"range": [40, 70], "color": "yellow"},
+                    {"range": [70, 100], "color": "salmon"}
+                ]
+            }
+        )
     )
-)
 
-st.plotly_chart(fig, use_container_width=True)
+    st.plotly_chart(fig, use_container_width=True)
 
-if churn_probability < 40:
-    st.success("🟢 Low Risk Customer")
+    if churn_probability < 40:
+        st.success("🟢 Low Risk Customer")
+    elif churn_probability < 70:
+        st.warning("🟡 Medium Risk Customer")
+    else:
+        st.error("🔴 High Risk Customer")
 
-elif churn_probability < 70:
-    st.warning("🟡 Medium Risk Customer")
+    col1, col2 = st.columns(2)
 
-else:
-    st.error("🔴 High Risk Customer")
-
-col1, col2 = st.columns(2)
-
-with col1:
+    with col1:
         st.metric(
             "Stay Probability",
             f"{stay_probability:.2f}%"
         )
 
-with col2:
+    with col2:
         st.metric(
             "Churn Probability",
             f"{churn_probability:.2f}%"
         )
 
-st.markdown("---")
+    st.markdown("---")
 
-st.subheader("📋 Customer Summary")
+    st.subheader("📋 Customer Summary")
 
-summary = pd.DataFrame({
-    "Field": [
-        "Gender",
-        "Tenure",
-        "Contract",
-        "Monthly Charges"
-    ],
-    "Value": [
-        gender,
-        tenure,
-        Contract,
-        MonthlyCharges
-    ]
-})
+    summary = pd.DataFrame({
+        "Field": [
+            "Gender",
+            "Tenure",
+            "Contract",
+            "Monthly Charges"
+        ],
+        "Value": [
+            gender,
+            tenure,
+            Contract,
+            MonthlyCharges
+        ]
+    })
 
-st.table(summary)
+    st.table(summary)
 
-st.subheader("Business Recommendation")
+    st.subheader("Business Recommendation")
 
-if prediction == 1:
-
+    if prediction == 1:
         st.warning("""
 ### Suggested Actions
 
@@ -292,9 +289,7 @@ if prediction == 1:
 - Provide a better service plan
 - Offer a long-term contract
 """)
-
-else:
-
+    else:
         st.success("""
 ### Customer Status
 

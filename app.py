@@ -111,11 +111,11 @@ st.markdown("---")
 
 st.header("👨‍💻 Developer")
 
-st.write("**Rohit**")
+st.write("**Rohit Bhardwaj**")
 
 st.write("B.Tech Computer Science & Engineering")
 
-st.write("Final Year Project")
+st.write("Final Year")
 
 st.markdown("---")
 
