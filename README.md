@@ -112,4 +112,6 @@ Instead of waiting for customers to leave, businesses can use churn predictions 
 
 The Customer Churn Prediction & Revenue Recovery Dashboard demonstrates how machine learning and data analytics can be applied to a real business problem.
 
+
+
 By identifying customers at risk of churn and presenting the results through an interactive dashboard, the system provides actionable insights that can help businesses proactively retain customers and protect potential revenue.
